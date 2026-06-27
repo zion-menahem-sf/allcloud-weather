@@ -1,0 +1,24 @@
+<template>
+  <lightning-card title="Weather Information" icon-name="utility:frozen">
+    <div class="slds-p-around_medium slds-text-align_center">
+      <!-- text and icon display for weather information -->
+      <template if:true={weatherText}>
+        <div class="slds-align_absolute-center slds-m-vertical_small">
+          <span
+            class="slds-m-right_small"
+            style="font-size: 48px; line-height: 1"
+            >{weatherIcon}</span
+          >
+          <span class="slds-text-heading_small">{weatherText}</span>
+        </div>
+      </template>
+
+      <!-- temporary state when weather is not yet available -->
+      <template if:false={weatherText}>
+        <div class="slds-text-color_weak">
+          Analyzing location and fetching forecast...
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+</template>
